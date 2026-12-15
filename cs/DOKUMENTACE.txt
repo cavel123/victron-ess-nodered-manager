@@ -1406,7 +1406,8 @@ blokuje **vsechen prodej (i prebytku FVE)**. **Planovane nabijeni ze site** (kal
 SOC, zaporna cena) bezi dal (od 0.9.081; v 0.9.077-0.9.080 se blokovalo a kalibrace v zimni noci s autem
 a bojlerem nedobehla): setpoint je celkovy odber ze site, takze se nabijeni baterie samo snizi o to, co
 bere auto a dum, a "Nabijet ze site nejvys" (Konfigurace) je strop pro vse dohromady. Baterie se mezitim
-nevybiji (drzi ji Minimum SOC).
+nevybiji (drzi ji Minimum SOC) - a kdyz SOC behem rezimu vyroste, zvedne se spolu s nim i Minimum SOC
+(dolu na cele %, nejvys jednou za minutu, jen nahoru), aby auto nevycerpalo nove nabitou energii.
 
 **Konec** (dalsi podminka, co nastane driv): odber pod prahem konce po zadanou dobu, konec okna, vypnuti
 funkce, prepnuti do Manualu. Flow zapise **presne puvodni hodnotu** (i kdyby ji mezitim nekdo v GX zmenil)

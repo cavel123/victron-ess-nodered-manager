@@ -14,6 +14,10 @@ is in Czech (cs/CHANGELOG.txt in the repository).
   required/target SOC, negative price or the top-up on a calibration day) the battery charges. The car and
   the house share "Charge from the grid at most" (the setpoint is the total grid import, charging drops by
   what the car draws). The Overview sentence adds "(EV mode running, the battery is not discharged)".
+- **EV mode raises the Minimum SOC together with a rising SOC.** Until now the minimum was set only to the SOC
+  at the start, so after the battery was topped up (e.g. 96 -> 100 %) the car could use up the difference. The
+  minimum is now raised to the current SOC during the mode (rounded down to whole %, never above the real
+  SOC, at most once a minute, never lowered). At the end the same original value is restored.
 
 ## 0.9.080 – 2026-11-25
 

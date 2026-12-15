@@ -173,7 +173,9 @@ required and target SOC, negative price) keeps running (since 0.9.081; in 0.9.07
 and a winter-night calibration with a car and a boiler did not finish): the setpoint is the total grid
 import, so battery charging drops by itself by what the car and the house draw, and "Charge from the grid at
 most" (Installation setup) is the limit for everything together. The battery is not discharged meanwhile
-(the Minimum SOC holds it).
+(the Minimum SOC holds it) - and when the SOC rises during the mode, the Minimum SOC is raised with it
+(rounded down to whole %, at most once a minute, upwards only), so the car does not use up the newly charged
+energy.
 
 **End** (whichever comes first): consumption below the end threshold for the set time, end of the window,
 the function switched off, switch to Manual. The flow writes the **exact original value** (even if someone

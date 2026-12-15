@@ -22,6 +22,10 @@ Podrobne zduvodneni jednotlivych zmen (proc, ne jen co) je v `README.txt`.
   ze site (kalibrace v NT, nutne/cilove SOC, zaporna cena nebo dobiti v kalibracnim dni), nabiji se. Auto a dum
   tak sdili "Nabijet ze site nejvys" (setpoint je celkovy odber ze site, nabijeni se o spotrebu auta snizi).
   Veta na Prehledu k tomu pise "(EV rezim bezi, baterie se nevybiji)".
+- **EV rezim zvedá Minimum SOC spolu s rostoucim SOC.** Dosud se minimum nastavilo jen na SOC pri startu, takze
+  po dobiti baterie (napr. 96 -> 100 %) mohlo auto vycerpat rozdil. Nove se minimum behem rezimu zvedne na
+  aktualni SOC (dolu na cele %, nikdy nad skutecny SOC, nejvys jednou za minutu, nikdy dolu). Na konci se
+  vrati stejne puvodni hodnota.
 
 ## 0.9.080 – 2026-11-25
 
