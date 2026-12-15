@@ -139,7 +139,11 @@ README / Changelog
 - Household reserve: no selling from the battery and no idle feed-in goes below it.
 - With a FIXED buy price the fields "Charge to 100 % at a negative price" and "Cheap = buy price up to" are hidden
   and ignored (a fixed price is never negative, and "cheap" is just the low tariff): the target SOC charges in
-  the cheapest quarter-hours, the low tariff first.
+  the cheapest quarter-hours, the low tariff first. Since 0.9.083 the "Cheap charging" pair (target SOC +
+  deadline) is merged into "Always charge from the grid to at least ... by" with a fixed price (converted once; a
+  higher target SOC is copied into the minimum and the new switch "Reduce by the production forecast" is turned
+  on). The switch (winter profile) lowers the minimum's charging target by the forecast PV production for the
+  deadline day, at most 40 %; the selling floor stays the full percentage.
 - Selling from the battery only when it pays off: sell price >= refill cost / 0.85 + battery wear
   (Tariffs and prices, roughly battery price / (capacity x cycles x 0.8)). Refill cost: in winter the
   cheapest buy price in the next 24 h, in summer the lowest sell price in the next 24 h.

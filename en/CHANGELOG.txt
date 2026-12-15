@@ -4,6 +4,22 @@ Newest entry first. The English edition starts at 0.9.054; the full history of e
 is in Czech (cs/CHANGELOG.txt in the repository).
 
 
+## 0.9.083 – 2026-12-15
+
+- **Fixed buy price: the two grid-charging pairs are merged into one.** With a fixed price "Cheap charging"
+  (target SOC + deadline) makes no sense next to "Always charge from the grid to at least" - both charge in
+  the cheapest quarter-hours (with a fixed price the low tariff). The fields "When it is cheap, charge from
+  the grid to" and "Finish cheap charging by" are hidden with a fixed price and the plan ignores them. So
+  nobody loses charging they rely on, they are **converted**: if the target SOC is higher than the minimum,
+  its percentage and time are copied into "Always charge from the grid to at least ... by" and the new switch
+  is turned on; the target SOC is then set to 0 (the conversion happens once, when the settings are loaded
+  with a fixed price and when switching to fixed in Tariffs). After going back to spot the cheap charging
+  has to be entered again.
+- **New switch "Reduce by the production forecast"** at "Always charge from the grid to at least" (winter
+  profile, fixed and spot): the target is lowered by the forecast PV production for the deadline day (at most
+  40 %), like the target SOC so far. The selling floor stays the full percentage. Default off. The Overview
+  plan says "(reduced from 60 % by the PV forecast)". Summer unchanged.
+
 ## 0.9.082 – 2026-12-15
 
 - **Modes: with a FIXED buy price the fields that make no sense are hidden.** "Charge to 100 % at a negative

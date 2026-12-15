@@ -13,6 +13,20 @@ zaznamem v tomhle souboru - na zapis sem se tedy neda zapomenout.
 Podrobne zduvodneni jednotlivych zmen (proc, ne jen co) je v `README.txt`.
 
 
+## 0.9.083 – 2026-12-15
+
+- **Fixni nakupni cena: dve dvojice nabijeni ze site se slucuji do jedne.** Pri fixu uz "Levne nabijeni"
+  (cilove SOC + termin) nedava smysl vedle "Vzdy nabit ze site aspon na" - obe nabijeji v nejlevnejsich
+  ctvrthodinach (u fixu v nizkem tarifu). Pole "Kdyz je levno, nabit ze site na" a "Levne nabijeni dokoncit
+  do" se pri fixu schovaji a plan je ignoruje. Aby nikdo nepriel o nabijeni, **prevede se**: je-li cilove SOC
+  vyssi nez minimum, zkopiruje se jeho procento i cas do "Vzdy nabit ze site aspon na ... do" a zapne se
+  novy prepinac; cilove SOC se pak vynuluje (prevod probehne pri nacteni nastaveni s fixem a pri prepnuti na
+  fix v Tarifech, jednorazove). Po navratu na spot je potreba levne nabijeni zadat znovu.
+- **Novy prepinac "Snizit podle predpovedi vyroby"** u "Vzdy nabit ze site aspon na" (zimni profil, fix i
+  spot): cil se snizi o predpovedanou vyrobu FVE na den terminu (nejvys o 40 %), stejne jako dosud cilove SOC.
+  Dno pro prodej zustava plne procento. Vychozi vypnuto. Plan na Prehledu pise "(z 60 % snizeno predpovedi
+  FVE)". Leto beze zmeny.
+
 ## 0.9.082 – 2026-12-15
 
 - **Rezimy: pri FIXNI nakupni cene se schovaji pole, ktera nedavaji smysl.** "Pri zaporne cene nabit na

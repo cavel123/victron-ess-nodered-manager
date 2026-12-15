@@ -1165,6 +1165,14 @@ strance Rezimy schovaji a plan je IGNORUJE (ulozena hodnota zustane a po prepnut
 plus poplatek je vzdy kladna, takze zaporna cena nenastane, a "levno" je u fixu jen nizky tarif. Cilove SOC a termin
 platit dal - plan bere nejlevnejsi ctvrthodiny, tedy NT driv, a do VT sahne, az kdyz NT nestaci.
 
+**Od 0.9.083 se pri fixu "Levne nabijeni" (cilove SOC + termin) slucuje do "Vzdy nabit ze site aspon na ... do"**
+(pole se schovaji, plan je ignoruje): obe nabijeji v nejlevnejsich ctvrthodinach, tedy u fixu v NT. Nikdo neprijde
+o nabijeni - je-li cilove SOC vyssi nez minimum, zkopiruje se procento i cas do minima a zapne se prepinac
+**"Snizit podle predpovedi vyroby"** (zimni profil, fix i spot): cil minima se snizi o predpovedanou vyrobu FVE na den
+terminu, nejvys o 40 % (stejne jako dosud cilove SOC); dno pro prodej zustava plne procento. Prevod probehne
+jednorazove pri nacteni nastaveni s fixem a pri prepnuti na fix v Tarifech (cilove SOC se vynuluje; po navratu
+na spot je ho potreba zadat znovu).
+
 Plan dela `nb_plan` kazdych 5 minut a po kazdem stazeni cen, rozhoduje `n_decide`. Kazda vybrana
 ctvrthodina nese **svuj cilovy SOC** - nabiji se, dokud je SOC pod nim.
 
