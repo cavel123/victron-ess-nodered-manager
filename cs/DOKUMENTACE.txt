@@ -1402,9 +1402,11 @@ zadanou dobu (2 min). Ruzne prahy a casy pro start a konec (1,5 kW / 5 min) bran
 
 **Co se stane:** flow precte aktualni GX Minimum SOC a ulozi ho (soubor `ev-state.json`), zapise
 `max(puvodni, aktualni SOC)` (dolu na cele %, pod puvodni hodnotu nikdy), a behem rezimu `ex_decide`
-blokuje **vsechen prodej (i prebytku FVE) i nabijeni baterie ze site** - EV ma prednost. Plan nabijeni se
-kazdych 5 minut prepocita z aktualniho SOC, takze se domaci baterie po EV doplni v zbylych oknech do terminu
-(kdyz by se to nestihlo, ukaze to stavajici cervena veta "nestihne se").
+blokuje **vsechen prodej (i prebytku FVE)**. **Planovane nabijeni ze site** (kalibrace v NT, nutne a cilove
+SOC, zaporna cena) bezi dal (od 0.9.081; v 0.9.077-0.9.080 se blokovalo a kalibrace v zimni noci s autem
+a bojlerem nedobehla): setpoint je celkovy odber ze site, takze se nabijeni baterie samo snizi o to, co
+bere auto a dum, a "Nabijet ze site nejvys" (Konfigurace) je strop pro vse dohromady. Baterie se mezitim
+nevybiji (drzi ji Minimum SOC).
 
 **Konec** (dalsi podminka, co nastane driv): odber pod prahem konce po zadanou dobu, konec okna, vypnuti
 funkce, prepnuti do Manualu. Flow zapise **presne puvodni hodnotu** (i kdyby ji mezitim nekdo v GX zmenil)

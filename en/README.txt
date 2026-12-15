@@ -168,10 +168,12 @@ threshold (default 3 kW) for the set time (2 min). Different thresholds and time
 
 **What happens:** the flow reads the current GX Minimum SOC and stores it (file `ev-state.json`), writes
 `max(original, current SOC)` (rounded down to whole %, never below the original), and during the mode
-`ex_decide` blocks **all selling (including PV surplus) and grid charging of the battery** - the EV has
-priority. The charging plan recalculates every 5 minutes from the current SOC, so the home battery is topped
-up after the EV in the remaining windows before the deadline (if that is not possible, the existing red
-"will not make it" sentence says so).
+`ex_decide` blocks **all selling (including PV surplus)**. **Planned grid charging** (calibration in LT,
+required and target SOC, negative price) keeps running (since 0.9.081; in 0.9.077-0.9.080 it was blocked
+and a winter-night calibration with a car and a boiler did not finish): the setpoint is the total grid
+import, so battery charging drops by itself by what the car and the house draw, and "Charge from the grid at
+most" (Installation setup) is the limit for everything together. The battery is not discharged meanwhile
+(the Minimum SOC holds it).
 
 **End** (whichever comes first): consumption below the end threshold for the set time, end of the window,
 the function switched off, switch to Manual. The flow writes the **exact original value** (even if someone

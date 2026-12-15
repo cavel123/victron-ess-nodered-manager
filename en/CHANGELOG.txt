@@ -4,6 +4,17 @@ Newest entry first. The English edition starts at 0.9.054; the full history of e
 is in Czech (cs/CHANGELOG.txt in the repository).
 
 
+## 0.9.081 – 2026-12-15
+
+- **Fix: EV mode no longer blocks planned grid charging.** In 0.9.077-0.9.080 EV mode had the highest
+  priority and also blocked calibration and the required and target SOC (seen on 15 Dec around midnight:
+  calibration in LT to 100 %, EV mode switched on - car plus boiler above 2 kW - the battery stayed at
+  96 % and did not charge until 05:00). EV mode now still prevents discharging and selling (the Minimum
+  SOC holds the battery, nothing is sold), but when grid charging is planned (calibration in LT,
+  required/target SOC, negative price or the top-up on a calibration day) the battery charges. The car and
+  the house share "Charge from the grid at most" (the setpoint is the total grid import, charging drops by
+  what the car draws). The Overview sentence adds "(EV mode running, the battery is not discharged)".
+
 ## 0.9.080 – 2026-11-25
 
 - EV mode description: removed the mention of how the charger is wired (dashboard help and documentation).
