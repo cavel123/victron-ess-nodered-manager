@@ -1160,6 +1160,11 @@ rozpoctu 30 kWh (baterie 60 kWh, 50 % k obchodovani):
 
 ### Nabijeni ze site – dve hladiny SOC a zaporna cena (0.9.019, od 0.9.037 i v lete)
 
+**Pri FIXNI nakupni cene (od 0.9.082)** se pole "Pri zaporne cene nabit na 100 %" a "Levno = nakup nejvys za" na
+strance Rezimy schovaji a plan je IGNORUJE (ulozena hodnota zustane a po prepnuti zpet na spot plati): fixni cena
+plus poplatek je vzdy kladna, takze zaporna cena nenastane, a "levno" je u fixu jen nizky tarif. Cilove SOC a termin
+platit dal - plan bere nejlevnejsi ctvrthodiny, tedy NT driv, a do VT sahne, az kdyz NT nestaci.
+
 Plan dela `nb_plan` kazdych 5 minut a po kazdem stazeni cen, rozhoduje `n_decide`. Kazda vybrana
 ctvrthodina nese **svuj cilovy SOC** - nabiji se, dokud je SOC pod nim.
 

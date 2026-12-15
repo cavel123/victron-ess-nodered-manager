@@ -137,6 +137,9 @@ README / Changelog
 - Sell price = spot (or fixed) price minus the selling fee. Buy price = spot (or fixed) price plus
   the HT or LT fee according to the tariff schedule. All decisions use these final prices.
 - Household reserve: no selling from the battery and no idle feed-in goes below it.
+- With a FIXED buy price the fields "Charge to 100 % at a negative price" and "Cheap = buy price up to" are hidden
+  and ignored (a fixed price is never negative, and "cheap" is just the low tariff): the target SOC charges in
+  the cheapest quarter-hours, the low tariff first.
 - Selling from the battery only when it pays off: sell price >= refill cost / 0.85 + battery wear
   (Tariffs and prices, roughly battery price / (capacity x cycles x 0.8)). Refill cost: in winter the
   cheapest buy price in the next 24 h, in summer the lowest sell price in the next 24 h.

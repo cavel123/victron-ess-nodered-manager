@@ -4,6 +4,16 @@ Newest entry first. The English edition starts at 0.9.054; the full history of e
 is in Czech (cs/CHANGELOG.txt in the repository).
 
 
+## 0.9.082 – 2026-12-15
+
+- **Modes: with a FIXED buy price the fields that make no sense are hidden.** "Charge to 100 % at a negative
+  price" (summer and winter profile) and "Cheap = buy price up to" (winter). A fixed price plus fee is always
+  positive, so a negative price cannot occur, and "cheap" with a fixed price is just the low tariff. The
+  charging plan IGNORES both fields with a fixed price (even if a value is stored): it takes the cheapest
+  quarter-hours, i.e. the low tariff first, and uses the high tariff only if the low tariff is not enough.
+  Target SOC and its deadline stay. Settings are not deleted - after switching back to spot they apply again.
+- **Dashboard header: the installation name in small type to the right of the page title** (from Setup).
+
 ## 0.9.081 – 2026-12-15
 
 - **Fix: EV mode no longer blocks planned grid charging.** In 0.9.077-0.9.080 EV mode had the highest

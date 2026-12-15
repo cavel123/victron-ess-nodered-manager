@@ -13,6 +13,15 @@ zaznamem v tomhle souboru - na zapis sem se tedy neda zapomenout.
 Podrobne zduvodneni jednotlivych zmen (proc, ne jen co) je v `README.txt`.
 
 
+## 0.9.082 – 2026-12-15
+
+- **Rezimy: pri FIXNI nakupni cene se schovaji pole, ktera nedavaji smysl.** "Pri zaporne cene nabit na
+  100 %" (letni i zimni profil) a "Levno = nakup nejvys za" (zima). Fixni cena plus poplatek je vzdy kladna,
+  takze zaporna cena nenastane, a "levno" je u fixu jen nizky tarif. Plan nabijeni obe pole pri fixu IGNORUJE
+  (i kdyz je v ulozenem nastaveni hodnota): bere nejlevnejsi ctvrthodiny, tedy prednostne NT, a do VT sahne
+  jen kdyz NT nestaci. Cilove SOC a termin zustavaji. Nastaveni se nemaze - po prepnuti zpet na spot plati.
+- **Horni lista dashboardu: jmeno instalace malym pismem vpravo od nazvu stranky** (z Konfigurace).
+
 ## 0.9.081 – 2026-12-15
 
 - **Oprava: EV rezim uz neblokuje planovane nabijeni ze site.** V 0.9.077-0.9.080 mel EV rezim nejvyssi
